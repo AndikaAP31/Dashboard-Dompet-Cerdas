@@ -7,9 +7,38 @@ import numpy as np
 # Set Konfigurasi Halaman
 st.set_page_config(
     page_title="DompetCerdas AI Dashboard",
-    page_icon="💰",
+    page_icon=":material/account_balance:",
     layout="wide"
 )
+
+# --- GLOBAL CSS: Perbaiki Kontras Warna Teks pada Kotak Insight ---
+st.markdown("""
+<style>
+/* Paksa warna teks putih di semua jenis alert/notification box */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] ol li,
+div[data-testid="stAlert"] ul li,
+div[data-testid="stAlert"] strong,
+div[data-testid="stAlert"] em,
+div[data-testid="stAlert"] span {
+    color: #ffffff !important;
+}
+
+/* Pastikan heading di dalam alert juga putih */
+div[data-testid="stAlert"] h1,
+div[data-testid="stAlert"] h2,
+div[data-testid="stAlert"] h3,
+div[data-testid="stAlert"] h4 {
+    color: #ffffff !important;
+}
+
+/* Tambah padding agar insight box lebih lapang dan nyaman dibaca */
+div[data-testid="stAlert"] {
+    padding: 18px 22px !important;
+    border-radius: 10px !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 # --- LOAD DATA LANGSUNG DARI CSV ---
 @st.cache_data
@@ -27,24 +56,24 @@ def load_data():
 try:
     df = load_data()
 except FileNotFoundError:
-    st.error("❌ File 'Dataset_Capstone_Project_Clean.csv' tidak ditemukan. Pastikan file berada di folder yang sama dengan dashboard.py")
+    st.error(":material/error: File 'Dataset_Capstone_Project_Clean.csv' tidak ditemukan. Pastikan file berada di folder yang sama dengan dashboard.py")
     st.stop()
 
 # --- SIDEBAR & NAVIGASI 2 FITUR ---
 with st.sidebar:
-    st.title("📱 DompetCerdas AI")
+    st.title(":material/account_balance: DompetCerdas AI")
     st.markdown("---")
     st.subheader("Navigasi Fitur")
     menu = st.radio(
         "Pilih Menu Utama:",
-        ["📈 Laporan Insight & Pertanyaan Bisnis (Global)", "🔍 Eksplorasi Data Interaktif (Dinamis)"]
+        [":material/bar_chart: Laporan Insight & Pertanyaan Bisnis (Global)", ":material/search: Eksplorasi Data Interaktif (Dinamis)"]
     )
 
 # ==============================================================================
 # FITUR 1: LAPORAN INSIGHT & KESIMPULAN PERTANYAAN BISNIS (STATIS / GLOBAL)
 # ==============================================================================
-if menu == "📈 Laporan Insight & Pertanyaan Bisnis (Global)":
-    st.title("📈 Laporan Insight & Jawab Pertanyaan Bisnis")
+if menu == ":material/bar_chart: Laporan Insight & Pertanyaan Bisnis (Global)":
+    st.title(":material/bar_chart: Laporan Insight & Jawab Pertanyaan Bisnis")
     st.markdown("Halaman ini menyajikan analisis *Explanatory* makro tahun 2025 untuk menjawab 7 pertanyaan bisnis utama sesuai dengan hasil eksperimen pada *Notebook Data Pipeline*.")
     
     # KPI Global (Gunakan data murni dari df tanpa filter sidebar)
@@ -83,7 +112,7 @@ if menu == "📈 Laporan Insight & Pertanyaan Bisnis (Global)":
         "Metode & Perilaku (Q3 & Q4)", 
         "Kesehatan Finansial (Q5 & Q6)", 
         "Analisis Pekerjaan (Q7)",
-        "🎯 Kesimpulan Parameter AI"
+        ":material/target: Kesimpulan Parameter AI"
     ])
     
     with tab1:
@@ -593,26 +622,26 @@ if menu == "📈 Laporan Insight & Pertanyaan Bisnis (Global)":
             st.warning("Data transaksi tahun 2025 tidak ditemukan di dalam berkas CSV.")
 
     with tab5:
-        st.subheader("🎯 Pemetaan Hasil Explanatory Menjadi Parameter Model AI")
+        st.subheader(":material/target: Pemetaan Hasil Explanatory Menjadi Parameter Model AI")
         st.info("Temuan data konkrit pada 7 Pertanyaan Bisnis (Explanatory Analysis) di atas digunakan sebagai landasan fitur latih (*training features*) maupun parameter dasar (*rule-based parameters*) bagi 4 komponen cerdas sistem:")
         
         st.markdown("""
-        * 🚀 **AI Predictive Spending:** Mengintegrasikan tren musiman biaya gaya hidup dan makanan di hari libur (Hasil temuan **Q1 & Q2**).
-        * 📑 **AI Auto-Categorization:** Optimasi penanganan entri transaksi kas mikro bernilai kecil berdasarkan profil demografi usia (Hasil temuan **Q3**).
-        * 📊 **AI Financial Health Scoring:** Menghitung rasio kesehatan finansial berdasarkan durasi akumulasi defisit dan indeks inflasi gaya hidup (Hasil temuan **Q5 & Q6**).
-        * 🚨 **AI Anomaly & Fraud Detection:** Mendeteksi anomali pengeluaran hiburan tidak rasional yang tidak sebanding dengan kapasitas pelunasan kewajiban/hutang (Hasil temuan **Q4**).
+        * :material/bolt: **AI Predictive Spending:** Mengintegrasikan tren musiman biaya gaya hidup dan makanan di hari libur (Hasil temuan **Q1 & Q2**).
+        * :material/label: **AI Auto-Categorization:** Optimasi penanganan entri transaksi kas mikro bernilai kecil berdasarkan profil demografi usia (Hasil temuan **Q3**).
+        * :material/trending_down: **AI Financial Health Scoring:** Menghitung rasio kesehatan finansial berdasarkan durasi akumulasi defisit dan indeks inflasi gaya hidup (Hasil temuan **Q5 & Q6**).
+        * :material/security: **AI Anomaly & Fraud Detection:** Mendeteksi anomali pengeluaran hiburan tidak rasional yang tidak sebanding dengan kapasitas pelunasan kewajiban/hutang (Hasil temuan **Q4**).
         """)
 
 # ==============================================================================
 # FITUR 2: EKSPLORASI DATA INTERAKTIF (DINAMIS)
 # ==============================================================================
-elif menu == "🔍 Eksplorasi Data Interaktif (Dinamis)":
-    st.title("🔍 Fitur Eksplorasi Data Dinamis")
+elif menu == ":material/search: Eksplorasi Data Interaktif (Dinamis)":
+    st.title(":material/search: Fitur Eksplorasi Data Dinamis")
     st.markdown("Gunakan panel kontrol di sebelah kiri untuk menyaring data secara langsung (*real-time*).")
     
     # Filter Interaktif di Sidebar Khusus Halaman Ini
     st.sidebar.markdown("---")
-    st.sidebar.subheader("🎛️ Panel Kontrol Eksplorasi")
+    st.sidebar.subheader(":material/tune: Panel Kontrol Eksplorasi")
     
     all_jobs = sorted(df['job'].dropna().unique())
     selected_jobs = st.sidebar.multiselect("Pilih Profesi Pekerjaan:", options=all_jobs, default=all_jobs[:5])
@@ -635,7 +664,7 @@ elif menu == "🔍 Eksplorasi Data Interaktif (Dinamis)":
         filtered_df = filtered_df[filtered_df['has_debt'] == False]
         
     # --- TAMPILKAN GRAFIK EKSPLORASI HASIL FILTER ---
-    st.subheader(f"📊 Hasil Filter Visualisasi ({len(filtered_df)} Transaksi Ditemukan)")
+    st.subheader(f":material/filter_alt: Hasil Filter Visualisasi ({len(filtered_df)} Transaksi Ditemukan)")
     
     col_exp1, col_exp2 = st.columns(2)
     
@@ -655,5 +684,5 @@ elif menu == "🔍 Eksplorasi Data Interaktif (Dinamis)":
         
     # Tampilkan Tabel Data Mentah Terfilter
     st.markdown("---")
-    st.subheader("📋 Ringkasan Tabel Data Terfilter")
+    st.subheader(":material/table_chart: Ringkasan Tabel Data Terfilter")
     st.dataframe(filtered_df, use_container_width=True)
